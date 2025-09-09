@@ -16,7 +16,7 @@ class NoteDetailScreen extends StatelessWidget {
   void _edit(BuildContext context) {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => EditNoteScreen(note: note)),
+      MaterialPageRoute(builder: (_) => AddNoteScreen(note: note)),
     );
   }
 
@@ -52,77 +52,6 @@ class NoteDetailScreen extends StatelessWidget {
               "Created on: ${note.date}",
               style: const TextStyle(color: Colors.grey),
             ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class EditNoteScreen extends StatefulWidget {
-  final Note note;
-  const EditNoteScreen({super.key, required this.note});
-
-  @override
-  State<EditNoteScreen> createState() => _EditNoteScreenState();
-}
-
-class _EditNoteScreenState extends State<EditNoteScreen> {
-  late TextEditingController titleController;
-  late TextEditingController descController;
-
-  @override
-  void initState() {
-    super.initState();
-    titleController = TextEditingController(text: widget.note.title);
-    descController = TextEditingController(text: widget.note.description);
-  }
-
-  void _updateNote() {
-    if (titleController.text.isEmpty || descController.text.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Title and Description required")),
-      );
-      return;
-    }
-
-    final updatedNote = Note(
-      id: widget.note.id,
-      title: titleController.text,
-      description: descController.text,
-      date: DateTime.now().toString(),
-    );
-
-    Provider.of<NotesProvider>(context, listen: false).updateNote(updatedNote);
-    Navigator.pop(context);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text("Edit Note")),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            TextField(
-              controller: titleController,
-              decoration: const InputDecoration(
-                labelText: "Title",
-                border: OutlineInputBorder(),
-              ),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: descController,
-              maxLines: 4,
-              decoration: const InputDecoration(
-                labelText: "Description",
-                border: OutlineInputBorder(),
-              ),
-            ),
-            const SizedBox(height: 20),
-            ElevatedButton(onPressed: _updateNote, child: const Text("Update")),
           ],
         ),
       ),
